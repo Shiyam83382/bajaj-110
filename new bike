@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OG BAJAJ | Official Bike Showroom</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #050505;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e60000;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff2525;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    min-height: 400px;
+    padding: 100px 8%;
+    background: linear-gradient(90deg,#000,#292929);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #ff2525;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 20px;
+}
+
+.btn {
+    background: #e60000;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background: #aa0000;
+}
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #ff2929;
+}
+
+.bikes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #202020;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    border: 1px solid #444;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: red;
+}
+
+.bike-img {
+    height: 180px;
+    background: #303030;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.card h3 {
+    margin: 18px;
+    font-size: 23px;
+}
+
+.card p {
+    color: #ccc;
+    margin: 10px;
+}
+
+.price {
+    color: #ff3333;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.card button {
+    margin-top: 15px;
+}
+
+.page {
+    display: none;
+    min-height: 75vh;
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.page.active {
+    display: block;
+}
+
+.panel {
+    background: #202020;
+    padding: 30px;
+    max-width: 550px;
+    margin: 25px auto;
+    border-radius: 12px;
+    border: 1px solid #444;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #eee;
+    font-size: 15px;
+}
+
+.details {
+    text-align: left;
+    line-height: 2.2;
+    margin: 20px 0;
+}
+
+.success {
+    color: #00e676;
+    font-size: 32px;
+    margin: 20px;
+}
+
+footer {
+    background: black;
+    padding: 30px;
+    text-align: center;
+    color: #aaa;
+}
+
+@media(max-width:600px) {
+    .hero h1 { font-size: 36px; }
+    nav { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">OG BAJAJ</div>
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#models">Models</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+    <div class="hero">
+        <h1>OG BAJAJ</h1>
+        <p>THE POWER OF PERFORMANCE</p>
+        <p>Experience Your Dream Bike Today!</p>
+        <button class="btn" onclick="showPage('models')">
+            EXPLORE BIKES
+        </button>
+    </div>
+
+    <section id="models">
+        <h2 class="section-title">OUR BIKE COLLECTION</h2>
+
+        <div class="bikes" id="bikeList"></div>
+    </section>
+</div>
+
+<!-- BIKE DETAILS -->
+
+<div id="details" class="page">
+    <h2 class="section-title">YOUR DREAM BIKE</h2>
+    <div class="panel">
+        <h1 id="bikeName"></h1>
+        <div class="details">
+            <p id="exPrice"></p>
+            <p id="onPrice"></p>
+            <p>Location: Erode, Tamil Nadu</p>
+            <p>Fuel: Petrol</p>
+            <p>Transmission: Manual</p>
+        </div>
+
+        <label>Select Colour</label>
+        <select id="colour">
+            <option>Black</option>
+            <option>Red</option>
+            <option>Blue</option>
+            <option>White</option>
+        </select>
+
+        <button class="btn" onclick="showPage('booking')">
+            BUY THIS BIKE
+        </button>
+        <br>
+        <button class="btn" onclick="showPage('models')">
+            BACK TO MODELS
+        </button>
+    </div>
+</div>
+
+<!-- BOOKING PAGE -->
+
+<div id="booking" class="page">
+    <h2 class="section-title">CUSTOMER DETAILS</h2>
+
+    <div class="panel">
+        <h2>Book Your Dream Bike</h2>
+
+        <form id="bookingForm">
+            <input id="customerName"
+                placeholder="Enter Your Full Name" required>
+
+            <input id="phone"
+                type="tel"
+                pattern="[0-9]{10}"
+                placeholder="Mobile Number (10 digits)"
+                required>
+
+            <input id="address"
+                placeholder="Enter Your Address" required>
+
+            <input id="city"
+                placeholder="City" value="Erode" required>
+
+            <button class="btn" type="submit">
+                CONTINUE TO PAYMENT
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- PAYMENT PAGE -->
+
+<div id="payment" class="page">
+    <h2 class="section-title">PAYMENT DETAILS</h2>
+
+    <div class="panel">
+        <h2>Booking Summary</h2>
+
+        <div class="details">
+            <p id="paymentBike"></p>
+            <p id="paymentColour"></p>
+            <p id="paymentPrice"></p>
+            <p>Booking Amount: ₹5,000</p>
+            <p id="balance"></p>
+        </div>
+
+        <p>Select Payment Method</p>
+
+        <select id="method">
+            <option>UPI (Demo)</option>
+            <option>Credit Card (Demo)</option>
+            <option>Debit Card (Demo)</option>
+            <option>Cash at Showroom</option>
+        </select>
+
+        <button class="btn" onclick="completePurchase()">
+            CONFIRM BOOKING
+        </button>
+
+        <p style="color:#aaa;margin-top:15px">
+            Demo payment only. No real money will be charged.
+        </p>
+    </div>
+</div>
+
+<!-- FINAL PAGE -->
+
+<div id="success" class="page">
+    <div class="panel">
+        <h1 class="success">✓ BOOKING SUCCESSFUL!</h1>
+
+        <h2>CONGRATULATIONS!</h2>
+
+        <p style="margin:20px">
+            Thank you for choosing OG BAJAJ.
+        </p>
+
+        <h2 id="finalBike"></h2>
+
+        <div class="details">
+            <p id="finalCustomer"></p>
+            <p id="finalPhone"></p>
+            <p id="finalColour"></p>
+            <p id="finalTotal"></p>
+            <p id="bookingId"></p>
+        </div>
+
+        <h2 style="color:#ff2929">
+            YOUR DREAM RIDE STARTS HERE!
+        </h2>
+
+        <button class="btn" onclick="window.print()">
+            DOWNLOAD / PRINT RECEIPT
+        </button>
+
+        <br>
+
+        <button class="btn" onclick="location.reload()">
+            BACK TO HOME
+        </button>
+    </div>
+</div>
+
+<footer id="contact">
+    <h2>OG BAJAJ</h2>
+    <p>Ride Your Dream. Feel The Power.</p>
+    <p>Bike Showroom | Erode, Tamil Nadu</p>
+    <p>© 2026 OG BAJAJ. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const bikes = [
+    {
+        name:"Bajaj Platina 110",
+        ex:75803,
+        on:91890,
+        icon:"🏍️"
+    },
+    {
+        name:"Bajaj Pulsar 150",
+        ex:115233,
+        on:133670,
+        icon:"🏍️"
+    },
+    {
+        name:"Bajaj Pulsar NS200",
+        ex:138302,
+        on:160430,
+        icon:"🏍️"
+    },
+    {
+        name:"Bajaj Pulsar RS200",
+        ex:171153,
+        on:198537,
+        icon:"🏍️"
+    }
+];
+
+let selectedBike = null;
+let customer = {};
+
+const format = n =>
+    "₹" + n.toLocaleString("en-IN");
+
+function showPage(id) {
+    document.querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+// DISPLAY ALL BIKES
+
+const bikeList = document.getElementById("bikeList");
+
+bikes.forEach((bike,index) => {
+
+    bikeList.innerHTML += `
+        <div class="card">
+            <div class="bike-img">${bike.icon}</div>
+
+            <h3>${bike.name}</h3>
+
+            <p>Ex-showroom Price</p>
+            <p>${format(bike.ex)}</p>
+
+            <p>On-road Price</p>
+            <div class="price">${format(bike.on)}</div>
+
+            <button class="btn"
+                onclick="selectBike(${index})">
+                VIEW & BUY
+            </button>
+        </div>
+    `;
+});
+
+// SELECT BIKE
+
+function selectBike(index) {
+
+    selectedBike = bikes[index];
+
+    document.getElementById("bikeName")
+        .innerText = selectedBike.name;
+
+    document.getElementById("exPrice")
+        .innerText = "Ex-showroom Price: " +
+        format(selectedBike.ex);
+
+    document.getElementById("onPrice")
+        .innerText = "On-road Price: " +
+        format(selectedBike.on);
+
+    showPage("details");
+}
+
+// CUSTOMER FORM
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e) {
+
+    e.preventDefault();
+
+    customer = {
+        name:document.getElementById("customerName").value,
+        phone:document.getElementById("phone").value,
+        address:document.getElementById("address").value,
+        city:document.getElementById("city").value,
+        colour:document.getElementById("colour").value
+    };
+
+    document.getElementById("paymentBike")
+        .innerText = "Bike: " + selectedBike.name;
+
+    document.getElementById("paymentColour")
+        .innerText = "Colour: " + customer.colour;
+
+    document.getElementById("paymentPrice")
+        .innerText = "Total Price: " + format(selectedBike.on);
+
+    document.getElementById("balance")
+        .innerText = "Remaining Balance: " +
+        format(selectedBike.on - 5000);
+
+    showPage("payment");
+});
+
+// COMPLETE PURCHASE
+
+function completePurchase() {
+
+    document.getElementById("finalBike")
+        .innerText = selectedBike.name;
+
+    document.getElementById("finalCustomer")
+        .innerText = "Customer: " + customer.name;
+
+    document.getElementById("finalPhone")
+        .innerText = "Mobile: " + customer.phone;
+
+    document.getElementById("finalColour")
+        .innerText = "Colour: " + customer.colour;
+
+    document.getElementById("finalTotal")
+        .innerText = "On-road Price: " +
+        format(selectedBike.on);
+
+    document.getElementById("bookingId")
+        .innerText = "Booking ID: OG" +
+        Date.now().toString().slice(-8);
+
+    showPage("success");
+}
+
+</script>
+
+</body>
+</html>
