@@ -2,372 +2,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAJAJ SPARE PARTS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All in One Media</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #0f172a;
+      color: #f8fafc;
+      overflow: hidden;
+    }
 
-body {
-    background: #f2f2f2;
-}
+    /* Left Side Navigation Bar */
+    nav {
+      width: 280px;
+      background-color: #1e293b;
+      border-right: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      overflow-y: auto;
+    }
 
-header {
-    background: #111;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
+    .brand {
+      font-size: 20px;
+      font-weight: bold;
+      color: #38bdf8;
+      text-align: center;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #334155;
+      letter-spacing: 0.5px;
+    }
 
-header h1 {
-    color: #ffcc00;
-    font-size: 32px;
-}
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
 
-header p {
-    margin-top: 8px;
-}
+    .nav-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #0f172a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
 
-nav {
-    background: #d90000;
-    padding: 15px;
-    text-align: center;
-}
+    .nav-item:hover {
+      background-color: #334155;
+    }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 12px;
-    font-weight: bold;
-}
+    .nav-item.active {
+      background-color: #0284c7;
+      border-color: #38bdf8;
+    }
 
-.hero {
-    background: linear-gradient(90deg, #111, #444);
-    color: white;
-    padding: 65px 20px;
-    text-align: center;
-}
+    .app-name {
+      font-size: 15px;
+      font-weight: 500;
+    }
 
-.hero h2 {
-    font-size: 38px;
-    color: #ffcc00;
-}
+    .app-timer {
+      font-size: 12px;
+      background-color: rgba(255, 255, 255, 0.12);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      color: #e2e8f0;
+    }
 
-.hero p {
-    margin: 15px;
-    font-size: 18px;
-}
+    .nav-item.active .app-timer {
+      background-color: rgba(0, 0, 0, 0.3);
+      color: #fff;
+    }
 
-.hero button {
-    background: #e00000;
-    color: white;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-}
+    .total-box {
+      margin-top: 20px;
+      padding: 14px;
+      background-color: #0f172a;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
 
-.section-title {
-    text-align: center;
-    margin: 35px 0 20px;
-    font-size: 28px;
-}
+    .total-box p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
 
-.bikes, .products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-    padding: 20px;
-}
+    .total-box span {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4ade80;
+      font-family: monospace;
+    }
 
-.card {
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    text-align: center;
-    box-shadow: 0 3px 10px #ccc;
-    padding-bottom: 20px;
-}
+    /* Main Content Area */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #0f172a;
+    }
 
-.card img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-}
+    .top-bar {
+      height: 60px;
+      background-color: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+    }
 
-.card h3 {
-    margin: 15px;
-}
+    .top-bar h2 {
+      font-size: 18px;
+    }
 
-.card p {
-    color: #555;
-    margin: 10px;
-}
+    .status {
+      font-size: 13px;
+      color: #4ade80;
+    }
 
-.price {
-    color: #d90000;
-    font-weight: bold;
-    font-size: 20px;
-}
+    .viewer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
 
-.card button {
-    background: #d90000;
-    color: white;
-    border: none;
-    padding: 11px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 10px;
-}
+    .card {
+      background-color: #1e293b;
+      padding: 36px;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
 
-.card button:hover {
-    background: #990000;
-}
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #38bdf8;
+    }
 
-.search-box {
-    text-align: center;
-    margin: 25px;
-}
+    .card p {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
 
-.search-box input {
-    width: 80%;
-    max-width: 450px;
-    padding: 14px;
-    border: 1px solid #aaa;
-    border-radius: 5px;
-    font-size: 16px;
-}
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
 
-.cart {
-    background: #222;
-    color: white;
-    margin: 20px;
-    padding: 20px;
-    border-radius: 8px;
-}
+    .btn:hover {
+      background-color: #7dd3fc;
+    }
 
-.cart button {
-    background: #ffcc00;
-    padding: 10px 20px;
-    border: none;
-    margin-top: 12px;
-    cursor: pointer;
-}
+    .reset-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px;
+      background-color: transparent;
+      color: #f87171;
+      border: 1px solid #f87171;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
 
-footer {
-    background: #111;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 30px;
-}
-</style>
+    .reset-btn:hover {
+      background-color: rgba(248, 113, 113, 0.1);
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-    <h1>🏍 BAJAJ SPARE PARTS</h1>
-    <p>Genuine Quality Bike Spare Parts</p>
-</header>
+  <!-- Left Navigation Sidebar -->
+  <nav>
+    <div class="brand">All in One Media</div>
+    <ul class="nav-list" id="appList"></ul>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#bikes">Our Bikes</a>
-    <a href="#products">Spare Parts</a>
-    <a href="#cart">My Cart</a>
-</nav>
+    <div class="total-box">
+      <p>Total Usage Time</p>
+      <span id="totalTime">00:00:00</span>
+      <button class="reset-btn" onclick="resetTimers()">Reset All Timers</button>
+    </div>
+  </nav>
 
-<section class="hero" id="home">
-    <h2>WELCOME TO BAJAJ SPARES</h2>
-    <p>All Bajaj Bike Spare Parts Available Here!</p>
-    <button onclick="document.getElementById('products').scrollIntoView()">
-        Shop Now
-    </button>
-</section>
-
-<h2 class="section-title" id="bikes">OUR BAJAJ BIKES</h2>
-
-<div class="bikes">
-
-    <div class="card">
-        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600" alt="Pulsar NS200">
-        <h3>Bajaj Pulsar NS200</h3>
-        <p>All NS200 Spare Parts</p>
-        <button onclick="showParts('NS200')">View Parts</button>
+  <!-- Main Workspace -->
+  <main>
+    <div class="top-bar">
+      <h2 id="currentAppTitle">Welcome to All in One Media</h2>
+      <div class="status" id="timerStatus">● Ready</div>
     </div>
 
-    <div class="card">
-        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" alt="Bajaj Pulsar">
-        <h3>Bajaj Pulsar</h3>
-        <p>All Pulsar Spare Parts</p>
-        <button onclick="showParts('Pulsar')">View Parts</button>
+    <div class="viewer" id="viewerArea">
+      <div class="card">
+        <h3>Select an App</h3>
+        <p>Left side menu-la irundhu Instagram, YouTube, Claude, Grok illa vera social media app-ah select pannunga. Oru ovvoru app-oda usage time automatic-ah track aagum.</p>
+      </div>
     </div>
+  </main>
 
-    <div class="card">
-        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600" alt="Platina 110">
-        <h3>Bajaj Platina 110</h3>
-        <p>All Platina Spare Parts</p>
-        <button onclick="showParts('Platina')">View Parts</button>
-    </div>
+  <script>
+    const apps = [
+      { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/' },
+      { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/' },
+      { id: 'claude', name: 'Claude AI', url: 'https://claude.ai/' },
+      { id: 'grok', name: 'Grok', url: 'https://grok.com/' },
+      { id: 'whatsapp', name: 'WhatsApp Web', url: 'https://web.whatsapp.com/' },
+      { id: 'twitter', name: 'X (Twitter)', url: 'https://x.com/' },
+      { id: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/' },
+      { id: 'reddit', name: 'Reddit', url: 'https://www.reddit.com/' }
+    ];
 
-</div>
-
-<h2 class="section-title" id="products">BIKE SPARE PARTS</h2>
-
-<div class="search-box">
-    <input type="text" id="search"
-    placeholder="Search Spare Parts..."
-    onkeyup="searchProducts()">
-</div>
-
-<div class="products" id="productList">
-
-    <div class="card" data-name="Engine Oil">
-        <img src="https://images.unsplash.com/photo-1635773054018-9a8c2b5a2e6d?w=600" alt="Engine Oil">
-        <h3>Engine Oil</h3>
-        <p>All Bajaj Models</p>
-        <p class="price">₹450</p>
-        <button onclick="addCart('Engine Oil',450)">Add To Cart</button>
-    </div>
-
-    <div class="card" data-name="Brake Pad">
-        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600" alt="Brake Pad">
-        <h3>Brake Pad</h3>
-        <p>NS200 / Pulsar</p>
-        <p class="price">₹350</p>
-        <button onclick="addCart('Brake Pad',350)">Add To Cart</button>
-    </div>
-
-    <div class="card" data-name="Chain Sprocket">
-        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600" alt="Chain Sprocket">
-        <h3>Chain Sprocket</h3>
-        <p>Bike Chain Kit</p>
-        <p class="price">₹950</p>
-        <button onclick="addCart('Chain Sprocket',950)">Add To Cart</button>
-    </div>
-
-    <div class="card" data-name="Headlight">
-        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" alt="Headlight">
-        <h3>Headlight</h3>
-        <p>All Bajaj Models</p>
-        <p class="price">₹750</p>
-        <button onclick="addCart('Headlight',750)">Add To Cart</button>
-    </div>
-
-    <div class="card" data-name="Clutch Plate">
-        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600" alt="Clutch Plate">
-        <h3>Clutch Plate</h3>
-        <p>NS200 / Pulsar</p>
-        <p class="price">₹650</p>
-        <button onclick="addCart('Clutch Plate',650)">Add To Cart</button>
-    </div>
-
-    <div class="card" data-name="Side Mirror">
-        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600" alt="Side Mirror">
-        <h3>Side Mirror</h3>
-        <p>All Bajaj Models</p>
-        <p class="price">₹250</p>
-        <button onclick="addCart('Side Mirror',250)">Add To Cart</button>
-    </div>
-
-</div>
-
-<div class="cart" id="cart">
-    <h2>🛒 MY SHOPPING CART</h2>
-    <div id="cartItems">Your cart is empty.</div>
-    <h3 id="total">Total: ₹0</h3>
-    <button onclick="checkout()">BUY NOW</button>
-</div>
-
-<footer>
-    <h2>BAJAJ SPARE PARTS</h2>
-    <p>Thank You For Shopping With Us!</p>
-    <p>© 2026 BAJAJ SPARES</p>
-    <p>Independent spare parts store. Not an official Bajaj website.</p>
-</footer>
-
-<script>
-
-let cart = [];
-
-function addCart(name, price) {
-    cart.push({name, price});
-    updateCart();
-    alert(name + " Added To Cart!");
-}
-
-function updateCart() {
-    let items = document.getElementById("cartItems");
-    let total = 0;
-
-    items.innerHTML = "";
-
-    cart.forEach((item, index) => {
-        total += item.price;
-
-        items.innerHTML += `
-        <p>${item.name} - ₹${item.price}
-        <button onclick="removeItem(${index})">Remove</button>
-        </p>`;
+    // Load saved time from localStorage
+    let usageTimes = JSON.parse(localStorage.getItem('mediaUsageTimes')) || {};
+    apps.forEach(app => {
+      if (!usageTimes[app.id]) usageTimes[app.id] = 0;
     });
 
-    if(cart.length === 0) {
-        items.innerHTML = "Your cart is empty.";
+    let activeAppId = null;
+    let timerInterval = null;
+
+    function formatTime(totalSeconds) {
+      const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      return `${hrs}:${mins}:${secs}`;
     }
 
-    document.getElementById("total").innerText =
-        "Total: ₹" + total;
-}
+    function renderNav() {
+      const appList = document.getElementById('appList');
+      appList.innerHTML = '';
 
-function removeItem(index) {
-    cart.splice(index, 1);
-    updateCart();
-}
+      let totalSecs = 0;
+      apps.forEach(app => {
+        totalSecs += usageTimes[app.id];
 
-function searchProducts() {
-    let input = document.getElementById("search").value.toLowerCase();
-    let cards = document.querySelectorAll("#productList .card");
+        const li = document.createElement('li');
+        li.className = `nav-item ${activeAppId === app.id ? 'active' : ''}`;
+        li.onclick = () => selectApp(app.id);
 
-    cards.forEach(card => {
-        let name = card.dataset.name.toLowerCase();
-        card.style.display = name.includes(input) ? "" : "none";
-    });
-}
+        li.innerHTML = `
+          <span class="app-name">${app.name}</span>
+          <span class="app-timer" id="time-${app.id}">${formatTime(usageTimes[app.id])}</span>
+        `;
+        appList.appendChild(li);
+      });
 
-function showParts(bike) {
-    document.getElementById("search").value = "";
-    searchProducts();
-    document.getElementById("products").scrollIntoView();
-
-    alert("Showing available spare parts for " + bike);
-}
-
-function checkout() {
-    if(cart.length === 0) {
-        alert("Please Add Products First!");
-        return;
+      document.getElementById('totalTime').textContent = formatTime(totalSecs);
     }
 
-    let message = "Hello, I want to order:\n\n";
+    function selectApp(appId) {
+      const app = apps.find(a => a.id === appId);
+      if (!app) return;
 
-    cart.forEach(item => {
-        message += item.name + " - ₹" + item.price + "\n";
-    });
+      activeAppId = appId;
+      document.getElementById('currentAppTitle').textContent = app.name;
+      document.getElementById('timerStatus').textContent = `● Tracking ${app.name}`;
 
-    message += document.getElementById("total").innerText;
+      document.getElementById('viewerArea').innerHTML = `
+        <div class="card">
+          <h3>${app.name}</h3>
+          <p>Security kaaranamaaga ${app.name} indha page-kulla direct-ah embed aaga vidaadhu. Keela irukura button click panni open pannunga — unga usage timer inga automatic-ah run aagum!</p>
+          <a href="${app.url}" target="_blank" class="btn">Open ${app.name}</a>
+        </div>
+      `;
 
-    alert(message + "\n\nConnect a payment or WhatsApp service to complete your order.");
-}
+      renderNav();
 
-</script>
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        usageTimes[activeAppId]++;
+        localStorage.setItem('mediaUsageTimes', JSON.stringify(usageTimes));
 
+        document.getElementById(`time-${activeAppId}`).textContent = formatTime(usageTimes[activeAppId]);
+        const total = Object.values(usageTimes).reduce((a, b) => a + b, 0);
+        document.getElementById('totalTime').textContent = formatTime(total);
+      }, 1000);
+    }
+
+    function resetTimers() {
+      if (confirm('Ella usage timers-aiyum reset pannava?')) {
+        apps.forEach(app => usageTimes[app.id] = 0);
+        localStorage.setItem('mediaUsageTimes', JSON.stringify(usageTimes));
+        renderNav();
+      }
+    }
+
+    renderNav();
+  </script>
 </body>
 </html>
